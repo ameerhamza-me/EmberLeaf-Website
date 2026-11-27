@@ -37,6 +37,7 @@
   };
   /** like put(), plus a soft cast shadow and motion blur from per-frame velocity */
   const putM = (el, x, y, s = 1, r = 0, o = 1, depth = 0) => {
+    if (lite) { el.style.filter = depth ? 'brightness(.88)' : ''; put(el, x, y, s, r, o); return; }
     const dx = x - (el._x ?? x), dy = y - (el._y ?? y); el._x = x; el._y = y;
     const b = Math.min(Math.hypot(dx, dy) * .03, 2.4) + depth;
     el.style.filter = `drop-shadow(0 ${(9 * s).toFixed(1)}px ${(10 * s).toFixed(1)}px rgba(58,36,20,.3))${b > .25 ? ` blur(${b.toFixed(2)}px)` : ''}${depth ? ' brightness(.88)' : ''}`;
@@ -51,6 +52,8 @@
   };
   const IMG = 'assets/img/';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lite = matchMedia('(pointer: coarse)').matches || innerWidth < 760;
+  if (lite) document.documentElement.classList.add('lite');
   if (reduced) document.documentElement.classList.add('reduced');
 
   /* admin-managed content: store details and announcement */
@@ -79,15 +82,15 @@
     let W, H, hw;
     return {
       resize(w, h) {
-        W = w; H = h; hw = Math.max(W * 1.1, H * 1.55);
+        W = w; H = h; hw = Math.max(W * 1.1, H * (H > W * 1.3 ? 2.1 : 1.55));
         L.forEach(l => { l.style.width = hw + 'px'; l.style.left = (W - hw) / 2 + 'px'; });
       },
       height: () => hw * 520 / 1600,
       /** parallax: drift 0..1 (light), out 0..1 (slide away) */
       update(drift, out) {
-        const sp = [.06, .14, .26], os = [.35, .55, .8];
+        const sp = [.06, .14, .26], os = [.35, .55, .8], base = H < 520 && W > H ? hw * 520 / 1600 * .32 : 0;
         L.forEach((l, i) => {
-          l.style.transform = `translate3d(0,${(drift * sp[i] * H + out * os[i] * H).toFixed(1)}px,0)`;
+          l.style.transform = `translate3d(0,${(base + drift * sp[i] * H + out * os[i] * H).toFixed(1)}px,0)`;
           l.style.opacity = (1 - seg(out, .6, 1)).toFixed(3);
         });
       }
@@ -117,7 +120,7 @@
         S = clamp(Math.min(W * .13, H * .17), 70, 165);
         F = clamp(Math.min(W * .4, H * .42), 190, 380);
         J = clamp(Math.min(W * .3, H * .3), 130, 280);
-        Jf = clamp(Math.min(W * .22, H * .23), 92, 250);
+        Jf = H < 520 ? clamp(H * .19, 56, 110) : clamp(Math.min(W * .22, H * .23), 92, 250);
         stage.style.setProperty('--s', S + 'px');
         funnel.style.width = F + 'px';
         Object.values(jar).forEach(j => j.style.width = J + 'px');
@@ -133,7 +136,7 @@
         const cy = H * .25;
         clus = ings.map((_, i) => { const a = i / 6 * Math.PI * 2 - Math.PI / 2; return [W / 2 + Math.cos(a) * S * .3, cy + Math.sin(a) * S * .22]; });
         PW = Jf * 1.18;
-        pedH = [H * .19, H * .28, H * .14];
+        pedH = H < 520 ? [H * .1, H * .15, H * .07] : [H * .19, H * .28, H * .14];
         const gap = Math.min(W * .3, Jf * 1.7);
         pedX = [W / 2 - gap, W / 2, W / 2 + gap];
         peds.forEach((pd, i) => { pd.style.width = PW + 'px'; pd.style.height = pedH[i] + 30 + 'px'; });
@@ -231,9 +234,9 @@
           const t = E.out(seg(p, .8 + i * .02, .9 + i * .02));
           pd.style.transform = `translate3d(${(pedX[i] - PW / 2).toFixed(1)}px,${lerp(H + 40, H - pedH[i], t).toFixed(1)}px,0)`;
         });
-        const top = Math.max(90, H * .12);
+        const top = H < 520 ? 56 : Math.max(90, H * .12);
         put(finTitle, W / 2, top + finH / 2 + (1 - seg(p, .86, .93)) * 30, 1, 0, seg(p, .86, .93));
-        put(finBtn, W / 2, top + finH + 50 + (1 - seg(p, .9, .96)) * 20, 1, 0, seg(p, .9, .96));
+        put(finBtn, W / 2, top + finH + (H < 520 ? 30 : 50) + (1 - seg(p, .9, .96)) * 20, 1, 0, seg(p, .9, .96));
         finBtn.style.pointerEvents = p > .9 ? 'auto' : 'none';
       }
     };
@@ -250,7 +253,15 @@
         stage.style.setProperty('--s', S + 'px');
         hl && hl.resize(W, H);
         const rx = Math.min(W * .4, 560), ry = H * .33;
-        pos = ings.map((_, i) => { const a = i / ings.length * Math.PI * 2 + .3; return [W / 2 + Math.cos(a) * rx, H * .5 + Math.sin(a) * ry]; });
+        if (H < 520 && W > H) {
+          const slots = [[.07, .32], [.07, .58], [.07, .84], [.93, .32], [.93, .58], [.93, .84]];
+          pos = ings.map((_, i) => slots[i % 6].map((v, k) => v * (k ? H : W)));
+          S = clamp(H * .16, 44, 70); stage.style.setProperty('--s', S + 'px');
+        } else if (W < 640) {
+          const slots = [[.18, .17], [.5, .13], [.82, .19], [.2, .86], [.52, .9], [.82, .84]];
+          pos = ings.map((_, i) => [slots[i % 6][0] * W, slots[i % 6][1] * H + 30]);
+          S = clamp(W * .16, 52, 80); stage.style.setProperty('--s', S + 'px');
+        } else pos = ings.map((_, i) => { const a = i / ings.length * Math.PI * 2 + .3; return [W / 2 + Math.cos(a) * rx, H * .5 + Math.sin(a) * ry]; });
       },
       update(p) {
         hl && hl.update(p, E.inOut(seg(p, .35, 1)) * .6);
@@ -261,7 +272,7 @@
           const y = H * .5 + (pos[i][1] - H * .5) * sp + Math.cos(a * 1.3) * 22 - p * H * .1;
           putM(el, x, y, .9, Math.sin(a) * 14 + p * 40 * (i % 2 ? 1 : -1), 1 - seg(p, .7, 1));
         });
-        put(head, W / 2, H * .5 - E.inOut(seg(p, .4, 1)) * H * .2, lerp(1, .94, seg(p, .4, 1)), 0, 1 - seg(p, .75, 1));
+        put(head, W / 2, H * (hl && H > W * 1.3 ? .38 : .5) - E.inOut(seg(p, .4, 1)) * H * .2, lerp(1, .94, seg(p, .4, 1)), 0, 1 - seg(p, .75, 1));
       }
     };
   };
@@ -273,12 +284,17 @@
     return {
       resize(w, h) {
         W = w; H = h; mob = W < 760;
-        J = clamp(mob ? Math.min(W * .4, H * .24) : Math.min(W * .24, H * .36), 120, 300);
+        if (mob) {
+          copy.style.left = '6vw'; copy.style.width = '88vw';
+          const top = Math.max(H * .44, H - copy.offsetHeight - 22), room = top - 78;
+          copy.style.top = top + 'px';
+          J = clamp(Math.min(W * .38, room * .5), 84, 200);
+          jx = W / 2; jy = 78 + room * .62;
+        } else { J = clamp(Math.min(W * .24, H * .36), 120, 300); jx = W * .27; jy = H * .56; }
         S = J * .5;
         jar.style.width = lid.style.width = J + 'px';
         ings.forEach(i => i.style.width = S + 'px');
-        jx = mob ? W / 2 : W * .27; jy = mob ? H * .34 : H * .56;
-        if (mob) { copy.style.left = '6vw'; copy.style.top = H * .55 + 'px'; copy.style.width = '88vw'; }
+        if (mob) { /* placed above */ }
         else { copy.style.left = W * .56 + 'px'; copy.style.top = H * .5 - copy.offsetHeight / 2 + 'px'; copy.style.width = Math.min(W * .4, 460) + 'px'; }
       },
       update(p) {
@@ -286,7 +302,7 @@
         const x = lerp(-J, jx, tin), r = (1 - tin) * -16;
         put(jar, x, jy, 1, r, tin > 0 ? 1 : 0);
         const seat = jy - J * .613, lift = E.back(seg(p, .2, .34));
-        put(lid, x + lift * J * .2, seat - lift * J * .36, 1, r - lift * 16, tin > 0 ? 1 : 0);
+        put(lid, x + lift * J * .2, Math.max(seat - lift * J * .36, mob ? 70 + J * .3 : 0), 1, r - lift * 16, tin > 0 ? 1 : 0);
         const mouth = [jx, jy - J * .45];
         ings.forEach((el, i) => {
           const e = E.out(seg(p, .28 + i * .05, .44 + i * .05));
@@ -310,16 +326,17 @@
     return {
       resize(w, h) {
         W = w; H = h;
-        J = clamp(Math.min(W * .22, H * .24), 92, 250); PW = J * 1.18;
+        J = H < 520 ? clamp(H * .2, 56, 110) : clamp(Math.min(W * .22, H * .24), 92, 250); PW = J * 1.18;
         const gap = Math.min(W * .3, J * 1.7);
         xs = [W / 2 - gap, W / 2, W / 2 + gap];
-        pedH = peds.length ? [H * .2, H * .28, H * .15] : [H * .14, H * .14, H * .14];
+        pedH = peds.length ? (H < 520 ? [H * .12, H * .17, H * .09] : [H * .2, H * .28, H * .15]) : [H * .14, H * .14, H * .14];
+        if (H < 520) xs = [W / 2 - Math.min(W * .3, J * 2.2), W / 2, W / 2 + Math.min(W * .3, J * 2.2)];
         jars.concat(lids).forEach(e => e.style.width = J + 'px');
         peds.forEach((pd, i) => { pd.style.width = PW + 'px'; pd.style.height = pedH[i] + 30 + 'px'; pd.style.transform = `translate3d(${xs[i] - PW / 2}px,${H - pedH[i]}px,0)`; });
         hh = head.offsetHeight;
       },
       update(p) {
-        put(head, W / 2, Math.max(100, H * .14) + hh / 2, 1, 0, drop ? 1 : seg(p, .05, .3));
+        put(head, W / 2, (H < 520 ? 64 : Math.max(100, H * .14)) + hh / 2, 1, 0, drop ? 1 : seg(p, .05, .3));
         jars.forEach((j, i) => {
           const y = H - pedH[i] - J * .6;
           let t, yy, o;
@@ -431,9 +448,9 @@
     let W, H, T, px, py, D, hh;
     return {
       resize(w, h) {
-        W = w; H = h; T = clamp(Math.min(W * .42, H * .4), 200, 460);
+        W = w; H = h; T = clamp(Math.min(W * .42, H * .4), H < 520 ? 110 : 200, 460);
         pot.style.width = T + 'px';
-        px = W < 700 ? W * .42 : W * .36; py = H * .3;
+        px = W < 700 ? W * .42 : W * .36; py = Math.max(H * .3, 66 + T * .42);
         D = Math.hypot(W, H) * 2.3; fill.style.width = fill.style.height = D + 'px';
         hh = head.offsetHeight;
       },
@@ -467,18 +484,20 @@
     const cards = $$('.store-card', stage), eyebrow = $('.map-eyebrow', stage);
     const ts = pins.map((_, i) => .12 + i * .22);
     const P = pins.map(p => [+p.dataset.x, +p.dataset.y]);
-    let W, H, mob, lens, ch;
+    let W, H, mob, short, lens, ch;
     cards.forEach((c, i) => c.addEventListener('click', () => {
       cards.forEach(k => k.classList.toggle('active', k === c));
       pins.forEach((k, j) => k.classList.toggle('active', j === i));
     }));
     return {
       resize(w, h) {
-        W = w; H = h; mob = W < 760;
-        if (mob) Object.assign(svg.style, { left: '4vw', top: '70px', width: '92vw', height: H * .52 + 'px' });
+        W = w; H = h; mob = H > W * 1.1 || W < 560; short = !mob && H < 560;
+        svg.setAttribute('viewBox', mob ? '95 50 790 700' : '0 0 1000 760');
+        if (mob) Object.assign(svg.style, { left: '2vw', top: '64px', width: '96vw', height: H * .54 + 'px' });
+        else if (short) Object.assign(svg.style, { left: '2vw', top: '60px', width: W * .5 + 'px', height: H - 70 + 'px' });
         else Object.assign(svg.style, { left: '3vw', top: '80px', width: W * .56 + 'px', height: H - 120 + 'px' });
         lens = segs.map(s => { const l = s.getTotalLength(); s.style.strokeDasharray = l; return l; });
-        const cw = mob ? Math.min(W * .88, 380) : Math.min(W * .34, 360);
+        const cw = mob ? Math.min(W * .88, 380) : short ? Math.min(W * .4, 340) : Math.min(W * .34, 360);
         cards.forEach(c => c.style.width = cw + 'px');
         ch = cards[0].offsetHeight;
       },
@@ -493,13 +512,14 @@
           rips[i].setAttribute('transform', `translate(${P[i][0]} ${P[i][1]}) scale(${lerp(.2, 2.6, r).toFixed(3)})`);
           rips[i].style.opacity = r > 0 && r < 1 ? 1 - r : 0;
         });
-        if (eyebrow) put(eyebrow, mob ? W / 2 : W * .62 + eyebrow.offsetWidth / 2, mob ? H * .62 + 0 : Math.max(96, H * .12), 1, 0, seg(p, .02, .1));
+        if (eyebrow) put(eyebrow, mob ? W / 2 : short ? W * .55 + eyebrow.offsetWidth / 2 : W * .62 + eyebrow.offsetWidth / 2, mob ? H * .62 : short ? H * .3 : Math.max(96, H * .12), 1, 0, seg(p, .02, .1));
         cards.forEach((c, i) => {
           const a = E.out(seg(p, ts[i] - .04, ts[i] + .04));
-          if (mob) {
+          if (mob || short) {
             const next = ts[i + 1] ?? 2;
             const o = a * (1 - seg(p, next - .04, next));
-            put(c, W / 2, H * .62 + 40 + ch / 2 + (1 - a) * 30, 1, 0, o);
+            if (short) put(c, W * .55 + c.offsetWidth / 2, H * .3 + 30 + ch / 2 + (1 - a) * 30, 1, 0, o);
+            else put(c, W / 2, H * .62 + 40 + ch / 2 + (1 - a) * 30, 1, 0, o);
             c.style.pointerEvents = o > .5 ? 'auto' : 'none';
           } else {
             put(c, W * .62 + c.offsetWidth / 2 + (1 - a) * 60, Math.max(96, H * .12) + 44 + i * (ch + 14) + ch / 2, 1, 0, a);
