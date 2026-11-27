@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stores — Emberleaf</title>
+<meta name="description" content="Visit an Emberleaf tea room in Karachi, Lahore, Islamabad or Peshawar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/img/hill-mid.svg">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#C8643F"/><path d="M16 6c-7 5-8 12-4 17 2 2.6 6 2.6 8 0 4-5 3-12-4-17z" fill="#F6C66A"/><path d="M16 10v14M16 16l-3-2.5M16 20l3-2.5" stroke="#9e4526" stroke-width="1.4" stroke-linecap="round"/></svg>Emberleaf</a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="blends.html">Blends</a></li><li><a href="harvests.html">Harvests</a></li><li><a href="shopping.html">Shopping</a></li><li><a href="stores.html" aria-current=page>Stores</a></li></ul>
+  <button class="cart-btn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" hidden>0</span></button>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+<nav class="mobile-menu" aria-label="Mobile"><a href="index.html">Home</a><a href="blends.html">Blends</a><a href="harvests.html">Harvests</a><a href="shopping.html">Shopping</a><a href="stores.html">Stores</a></nav>
+<div class="drawer-scrim" data-close-cart></div>
+<aside class="drawer" aria-label="Cart">
+  <header><h2>Your cart</h2><button class="x" data-close-cart aria-label="Close cart">✕</button></header>
+  <ul class="cart-items"></ul>
+  <footer><div class="row"><span>Subtotal</span><b id="cart-total">Rs 0</b></div>
+    <form id="checkout-form" class="co" hidden>
+      <label>Name<input id="co-name" required autocomplete="name"></label>
+      <label>Phone<input id="co-phone" required type="tel" autocomplete="tel"></label>
+      <label>City<input id="co-city" required autocomplete="address-level2"></label>
+      <label>Address<input id="co-address" required autocomplete="street-address"></label>
+      <button class="btn" type="submit">Place order</button>
+    </form>
+    <button class="btn" id="checkout">Checkout</button><p class="demo-note" id="demo-note" role="status">Free delivery on orders over Rs 5,000.</p></footer>
+</aside>
+<main>
+
+<section class="scene" data-scene="pour" style="--len:170vh" data-bg="#FBEDE3">
+  <div class="stage">
+    <div class="fill"></div>
+    <div class="stream"></div>
+    <div class="el splash" style="z-index:2"></div><div class="el splash" style="z-index:2"></div><div class="el splash" style="z-index:2"></div><div class="el splash" style="z-index:2"></div><div class="el splash" style="z-index:2"></div><div class="el splash" style="z-index:2"></div><div class="el splash" style="z-index:2"></div><div class="el splash" style="z-index:2"></div>
+    <div class="el teapot" style="z-index:3"><img src="assets/img/teapot.svg" alt="Teapot" class="" decoding="async" ></div>
+    <div class="el pour-copy center" style="z-index:4;width:min(92vw,760px)"><h1 class="mega" style="font-size:clamp(48px,10vw,140px);color:inherit">VISIT US</h1><p class="lede" style="margin:14px auto 0;color:inherit">Four tea rooms, one warm cup. Pull up a chair.</p></div>
+  </div>
+</section>
+<section class="scene" data-scene="map" style="--len:320vh" data-bg="#F6D9C5">
+  <div class="stage">
+    <svg class="map" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Stylized map of Emberleaf tea rooms">
+      <defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#C8643F" opacity=".18"/></pattern></defs>
+      <path d="M0 640 C120 660 200 720 260 760 H0Z" fill="#cfe0dc" opacity=".7"/>
+      <path class="map-land" d="M250 712 C200 680 150 630 130 570 C120 520 170 480 240 450 C300 420 330 360 380 310 C420 270 450 200 500 140 C540 95 600 70 660 80 C720 90 760 140 770 200 C780 250 760 290 790 340 C810 380 760 420 710 450 C650 490 610 540 540 600 C470 650 400 690 330 715 C300 724 270 722 250 712Z"/>
+      <path d="M250 712 C200 680 150 630 130 570 C120 520 170 480 240 450 C300 420 330 360 380 310 C420 270 450 200 500 140 C540 95 600 70 660 80 C720 90 760 140 770 200 C780 250 760 290 790 340 C810 380 760 420 710 450 C650 490 610 540 540 600 C470 650 400 690 330 715 C300 724 270 722 250 712Z" fill="url(#dots)"/>
+      <path d="M640 90 C600 160 590 220 560 280 C530 350 500 410 450 480 C410 540 360 600 320 660" fill="none" stroke="#9cc3c0" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+      <g fill="#C8643F" opacity=".25"><path d="M560 120 l20 -30 l20 30z"/><path d="M590 125 l24 -38 l24 38z"/><path d="M680 110 l18 -26 l18 26z"/></g>
+      <path class="route-seg" d="M300 620 C420 540 560 430 700 330"/><path class="route-seg" d="M700 330 C700 280 670 230 630 190"/><path class="route-seg" d="M630 190 C600 170 560 160 520 175"/>
+      <ellipse class="rip" rx="20" ry="7" style="opacity:0"/><ellipse class="rip" rx="20" ry="7" style="opacity:0"/><ellipse class="rip" rx="20" ry="7" style="opacity:0"/><ellipse class="rip" rx="20" ry="7" style="opacity:0"/>
+      <g class="pin" data-x="300" data-y="620" style="opacity:0"><path d="M0 0 C-14 -18 -17 -28 -17 -36 a17 17 0 1 1 34 0 c0 8 -3 18 -17 36z" fill="#C8643F" stroke="#fff" stroke-width="2"/><circle cy="-36" r="6.5" fill="#FFF8F1"/><text x="26" y="-26" text-anchor="start">Karachi</text></g><g class="pin" data-x="700" data-y="330" style="opacity:0"><path d="M0 0 C-14 -18 -17 -28 -17 -36 a17 17 0 1 1 34 0 c0 8 -3 18 -17 36z" fill="#C8643F" stroke="#fff" stroke-width="2"/><circle cy="-36" r="6.5" fill="#FFF8F1"/><text x="26" y="-26" text-anchor="start">Lahore</text></g><g class="pin" data-x="630" data-y="190" style="opacity:0"><path d="M0 0 C-14 -18 -17 -28 -17 -36 a17 17 0 1 1 34 0 c0 8 -3 18 -17 36z" fill="#C8643F" stroke="#fff" stroke-width="2"/><circle cy="-36" r="6.5" fill="#FFF8F1"/><text x="26" y="-26" text-anchor="start">Islamabad</text></g><g class="pin" data-x="520" data-y="175" style="opacity:0"><path d="M0 0 C-14 -18 -17 -28 -17 -36 a17 17 0 1 1 34 0 c0 8 -3 18 -17 36z" fill="#C8643F" stroke="#fff" stroke-width="2"/><circle cy="-36" r="6.5" fill="#FFF8F1"/><text x="-26" y="-26" text-anchor="end">Peshawar</text></g>
+      <text x="40" y="740" font-size="16" fill="#5A3A2E" opacity=".6" letter-spacing="2">STYLIZED MAP · SAMPLE LOCATIONS</text>
+    </svg>
+    <p class="el eyebrow map-eyebrow" style="opacity:0">Our tea rooms</p>
+    <button class="el store-card" style="opacity:0"><h3>CLIFTON TEA ROOM</h3><p>Block 4, Clifton, Karachi</p><p style="opacity:.75">Daily 10am – 10pm</p></button><button class="el store-card" style="opacity:0"><h3>GULBERG TEA ROOM</h3><p>MM Alam Road, Gulberg III, Lahore</p><p style="opacity:.75">Daily 11am – 11pm</p></button><button class="el store-card" style="opacity:0"><h3>F-7 TEA ROOM</h3><p>Jinnah Super, F-7 Markaz, Islamabad</p><p style="opacity:.75">Daily 10am – 10pm</p></button><button class="el store-card" style="opacity:0"><h3>UNIVERSITY TOWN TEA ROOM</h3><p>Arbab Road, University Town, Peshawar</p><p style="opacity:.75">Mon–Sat 11am – 9pm</p></button>
+  </div>
+</section>
+<section class="band center" data-bg="#F3D3BF">
+  <div class="wrap">
+    <h2>FIND A STORE NEAR YOU</h2>
+    <p class="lede">Search by city. Not near a tea room? We deliver across Pakistan in 2–4 days.</p>
+    <form class="search" id="store-search"><label class="sr" for="store-q">City</label><input id="store-q" placeholder="e.g. Lahore" autocomplete="address-level2"><button class="btn" type="submit">Search</button></form>
+    <p class="search-result" id="search-result" role="status"></p>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#C8643F"/><path d="M16 6c-7 5-8 12-4 17 2 2.6 6 2.6 8 0 4-5 3-12-4-17z" fill="#F6C66A"/><path d="M16 10v14M16 16l-3-2.5M16 20l3-2.5" stroke="#9e4526" stroke-width="1.4" stroke-linecap="round"/></svg>Emberleaf</a>
+    <div><a href="index.html">Home</a><a href="blends.html">Blends</a><a href="harvests.html">Harvests</a><a href="shopping.html">Shopping</a><a href="stores.html">Stores</a></div>
+    <small>© <span class="year">2026</span> Emberleaf Tea &amp; Spice. Sample products, prices and stores — replace with your own.</small>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

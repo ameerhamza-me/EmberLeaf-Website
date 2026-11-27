@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360"><defs><linearGradient id="kr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9875a"/><stop offset=".5" stop-color="#d9ab7a"/><stop offset="1" stop-color="#a87648"/></linearGradient></defs><ellipse cx="150" cy="346" rx="100" ry="11" fill="#3a2414" opacity=".2"/>
+<path d="M70 60 H230 L244 330 C244 340 236 344 226 344 H74 C64 344 56 340 56 330Z" fill="url(#kr)"/>
+<path d="M70 60 H230 L232 92 H68Z" fill="#a8774a"/>
+<path d="M76 70 H224" stroke="#7a5230" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="92" y="150" width="116" height="120" rx="8" fill="#fbede3"/>
+<g transform="translate(150 196)"><path d="M0 -26 C16 -14 18 8 4 22 C2 24 -2 24 -4 22 C-18 8 -16 -14 0 -26Z" fill="#c8643f"/></g>
+<text x="150" y="252" font-family="serif" font-size="13" letter-spacing="3" text-anchor="middle" fill="#5a3a2e">REFILL</text>
+<path d="M80 100 L74 320" stroke="#fff" stroke-opacity=".22" stroke-width="12" stroke-linecap="round"/></svg>

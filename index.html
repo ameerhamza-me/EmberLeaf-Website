@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberleaf — Taste Autumn</title>
+<meta name="description" content="Emberleaf autumn tea and spice blends: rose, black tea, orange peel, cassia, amber resin and cardamom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/img/hill-mid.svg">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#C8643F"/><path d="M16 6c-7 5-8 12-4 17 2 2.6 6 2.6 8 0 4-5 3-12-4-17z" fill="#F6C66A"/><path d="M16 10v14M16 16l-3-2.5M16 20l3-2.5" stroke="#9e4526" stroke-width="1.4" stroke-linecap="round"/></svg>Emberleaf</a>
+  <ul class="nav-links"><li><a href="index.html" aria-current=page>Home</a></li><li><a href="blends.html">Blends</a></li><li><a href="harvests.html">Harvests</a></li><li><a href="shopping.html">Shopping</a></li><li><a href="stores.html">Stores</a></li></ul>
+  <button class="cart-btn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" hidden>0</span></button>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+<nav class="mobile-menu" aria-label="Mobile"><a href="index.html">Home</a><a href="blends.html">Blends</a><a href="harvests.html">Harvests</a><a href="shopping.html">Shopping</a><a href="stores.html">Stores</a></nav>
+<div class="drawer-scrim" data-close-cart></div>
+<aside class="drawer" aria-label="Cart">
+  <header><h2>Your cart</h2><button class="x" data-close-cart aria-label="Close cart">✕</button></header>
+  <ul class="cart-items"></ul>
+  <footer><div class="row"><span>Subtotal</span><b id="cart-total">Rs 0</b></div>
+    <form id="checkout-form" class="co" hidden>
+      <label>Name<input id="co-name" required autocomplete="name"></label>
+      <label>Phone<input id="co-phone" required type="tel" autocomplete="tel"></label>
+      <label>City<input id="co-city" required autocomplete="address-level2"></label>
+      <label>Address<input id="co-address" required autocomplete="street-address"></label>
+      <button class="btn" type="submit">Place order</button>
+    </form>
+    <button class="btn" id="checkout">Checkout</button><p class="demo-note" id="demo-note" role="status">Free delivery on orders over Rs 5,000.</p></footer>
+</aside>
+<main>
+
+<section class="scene" data-scene="home" style="--len:560vh" data-bg="#FBEDE3" data-bg2="#F3D3BF" data-bg-at=".55">
+  <div class="stage">
+    <div class="el sun" style="z-index:0"></div>
+    <div class="hill back" style="z-index:1"><img src="assets/img/hill-back.svg" alt="" class="" decoding="async" ></div><div class="hill mid" style="z-index:2"><img src="assets/img/hill-mid.svg" alt="" class="" decoding="async" ></div><div class="hill front" style="z-index:20"><img src="assets/img/hill-front.svg" alt="" class="" decoding="async" ></div>
+    <div class="el mote" style="z-index:24"></div><div class="el mote" style="z-index:24"></div><div class="el mote" style="z-index:24"></div><div class="el mote" style="z-index:24"></div><div class="el mote" style="z-index:24"></div><div class="el mote" style="z-index:24"></div><div class="el mote" style="z-index:24"></div><div class="el mote" style="z-index:24"></div><div class="el mote" style="z-index:24"></div><div class="el mote" style="z-index:24"></div><div class="el mote" style="z-index:24"></div><div class="el mote" style="z-index:24"></div><div class="el mote" style="z-index:24"></div><div class="el mote" style="z-index:24"></div><div class="el mote" style="z-index:24"></div><div class="el mote" style="z-index:24"></div>
+    <div class="el" id="mg-l" style="z-index:21"><img src="assets/img/marigold.svg" alt="" class="" decoding="async" ></div>
+    <div class="el" id="mg-r" style="z-index:21"><img src="assets/img/marigold.svg" alt="" class="" decoding="async" style="transform:scaleX(-1)"></div>
+    <h1 class="el mega" id="taste" style="z-index:22;font-size:clamp(46px,min(11vw,16vh),176px)">TASTE<br>AUTUMN</h1>
+    <div class="el ing" style="z-index:15"><img src="assets/img/rose.svg" alt="Rose" class="" decoding="async" ></div><div class="el ing" style="z-index:11"><img src="assets/img/black-tea.svg" alt="Black tea" class="" decoding="async" ></div><div class="el ing" style="z-index:13"><img src="assets/img/orange-peel.svg" alt="Peel" class="" decoding="async" ></div><div class="el ing" style="z-index:12"><img src="assets/img/cassia.svg" alt="Cassia" class="" decoding="async" ></div><div class="el ing" style="z-index:10"><img src="assets/img/resin.svg" alt="Resins" class="" decoding="async" ></div><div class="el ing" style="z-index:14"><img src="assets/img/cardamom.svg" alt="Cardamom" class="" decoding="async" ></div><div class="el label" style="z-index:22">ROSE</div><div class="el label" style="z-index:22">BLACK TEA</div><div class="el label" style="z-index:22">PEEL</div><div class="el label" style="z-index:22">CASSIA</div><div class="el label" style="z-index:22">RESINS</div><div class="el label" style="z-index:22">CARDAMOM</div>
+    <div class="el mega" id="blends-word" aria-hidden="true" style="z-index:5;font-size:clamp(58px,min(17vw,24vh),250px);color:#C8643F">BLENDS</div>
+    <div class="el" id="funnel" style="z-index:30"><img src="assets/img/funnel.svg" alt="Glass funnel" class="" decoding="async" ></div>
+    <div class="el drop" id="drop" style="z-index:36"></div>
+    <div class="el ripple" id="ripple" style="z-index:31"></div>
+    <div class="el splash" style="z-index:37"></div><div class="el splash" style="z-index:37"></div><div class="el splash" style="z-index:37"></div><div class="el splash" style="z-index:37"></div><div class="el splash" style="z-index:37"></div><div class="el splash" style="z-index:37"></div><div class="el splash" style="z-index:37"></div><div class="el splash" style="z-index:37"></div><div class="el splash" style="z-index:37"></div>
+    <div class="el steam" style="z-index:33"><svg viewBox="0 0 40 90" aria-hidden="true"><path d="M20 88 C4 68 36 52 20 34 C8 20 28 10 20 2" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></svg></div><div class="el steam" style="z-index:33"><svg viewBox="0 0 40 90" aria-hidden="true"><path d="M20 88 C4 68 36 52 20 34 C8 20 28 10 20 2" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></svg></div><div class="el steam" style="z-index:33"><svg viewBox="0 0 40 90" aria-hidden="true"><path d="M20 88 C4 68 36 52 20 34 C8 20 28 10 20 2" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="pedestal" style="z-index:33"></div><div class="pedestal" style="z-index:33"></div><div class="pedestal" style="z-index:33"></div>
+    <div class="el" id="jar-c" style="z-index:34"><img src="assets/img/jar-cream.svg" alt="Cream jar" class="" decoding="async" ></div>
+    <div class="el" id="lid-c" style="z-index:35"><img src="assets/img/lid-cream.svg" alt="" class="" decoding="async" ></div>
+    <div class="el" id="jar-a" style="z-index:34"><img src="assets/img/jar-amber.svg" alt="Amber jar" class="" decoding="async" ></div>
+    <div class="el" id="lid-a" style="z-index:35"><img src="assets/img/lid-amber.svg" alt="" class="" decoding="async" ></div>
+    <div class="el" id="jar-t" style="z-index:34"><img src="assets/img/jar-terracotta.svg" alt="Terracotta jar" class="" decoding="async" ></div>
+    <div class="el" id="lid-t" style="z-index:35"><img src="assets/img/lid-terracotta.svg" alt="" class="" decoding="async" ></div>
+    <h2 class="el mega" id="fin-title" style="z-index:40;font-size:clamp(40px,7vw,96px)">EMBERLEAF</h2>
+    <a class="el btn" id="fin-btn" href="shopping.html" style="z-index:40">Shop the Blends</a>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#C8643F"/><path d="M16 6c-7 5-8 12-4 17 2 2.6 6 2.6 8 0 4-5 3-12-4-17z" fill="#F6C66A"/><path d="M16 10v14M16 16l-3-2.5M16 20l3-2.5" stroke="#9e4526" stroke-width="1.4" stroke-linecap="round"/></svg>Emberleaf</a>
+    <div><a href="index.html">Home</a><a href="blends.html">Blends</a><a href="harvests.html">Harvests</a><a href="shopping.html">Shopping</a><a href="stores.html">Stores</a></div>
+    <small>© <span class="year">2026</span> Emberleaf Tea &amp; Spice. Sample products, prices and stores — replace with your own.</small>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

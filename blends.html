@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Blends — Emberleaf</title>
+<meta name="description" content="Three autumn tea and spice blends: Golden Hour, Hearthfire and Amber Dusk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/img/hill-mid.svg">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#C8643F"/><path d="M16 6c-7 5-8 12-4 17 2 2.6 6 2.6 8 0 4-5 3-12-4-17z" fill="#F6C66A"/><path d="M16 10v14M16 16l-3-2.5M16 20l3-2.5" stroke="#9e4526" stroke-width="1.4" stroke-linecap="round"/></svg>Emberleaf</a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="blends.html" aria-current=page>Blends</a></li><li><a href="harvests.html">Harvests</a></li><li><a href="shopping.html">Shopping</a></li><li><a href="stores.html">Stores</a></li></ul>
+  <button class="cart-btn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" hidden>0</span></button>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+<nav class="mobile-menu" aria-label="Mobile"><a href="index.html">Home</a><a href="blends.html">Blends</a><a href="harvests.html">Harvests</a><a href="shopping.html">Shopping</a><a href="stores.html">Stores</a></nav>
+<div class="drawer-scrim" data-close-cart></div>
+<aside class="drawer" aria-label="Cart">
+  <header><h2>Your cart</h2><button class="x" data-close-cart aria-label="Close cart">✕</button></header>
+  <ul class="cart-items"></ul>
+  <footer><div class="row"><span>Subtotal</span><b id="cart-total">Rs 0</b></div>
+    <form id="checkout-form" class="co" hidden>
+      <label>Name<input id="co-name" required autocomplete="name"></label>
+      <label>Phone<input id="co-phone" required type="tel" autocomplete="tel"></label>
+      <label>City<input id="co-city" required autocomplete="address-level2"></label>
+      <label>Address<input id="co-address" required autocomplete="street-address"></label>
+      <button class="btn" type="submit">Place order</button>
+    </form>
+    <button class="btn" id="checkout">Checkout</button><p class="demo-note" id="demo-note" role="status">Free delivery on orders over Rs 5,000.</p></footer>
+</aside>
+<main>
+
+<section class="scene" data-scene="floatIntro" style="--len:130vh" data-bg="#FBEDE3">
+  <div class="stage">
+    <div class="el ing"><img src="assets/img/rose.svg" alt="" class="" decoding="async" ></div><div class="el ing"><img src="assets/img/black-tea.svg" alt="" class="" decoding="async" ></div><div class="el ing"><img src="assets/img/orange-peel.svg" alt="" class="" decoding="async" ></div><div class="el ing"><img src="assets/img/cassia.svg" alt="" class="" decoding="async" ></div><div class="el ing"><img src="assets/img/resin.svg" alt="" class="" decoding="async" ></div><div class="el ing"><img src="assets/img/cardamom.svg" alt="" class="" decoding="async" ></div>
+    <div class="el intro-copy center" style="z-index:5;width:min(90vw,760px)">
+      <p class="eyebrow">Three jars · six ingredients</p>
+      <h1 class="mega" style="font-size:clamp(44px,9vw,128px);white-space:normal">OUR BLENDS</h1>
+      <p class="lede" style="margin:18px auto 0">Each blend is built from the same autumn pantry — rose, black tea, peel, cassia, resin and cardamom — in a different balance. Scroll to open the jars.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene" data-scene="blend" style="--len:210vh" data-bg="#FBF1E4" id="golden-hour">
+  <div class="stage">
+    <div class="el jar" style="z-index:2"><img data-src="assets/img/jar-cream.svg" alt="Golden Hour jar" class="" decoding="async" ></div>
+    <div class="el lid" style="z-index:3"><img data-src="assets/img/lid-cream.svg" alt="" class="" decoding="async" ></div>
+    <div class="el ing"><img data-src="assets/img/rose.svg" alt="" class="" decoding="async" ></div><div class="el ing"><img data-src="assets/img/black-tea.svg" alt="" class="" decoding="async" ></div><div class="el ing"><img data-src="assets/img/cardamom.svg" alt="" class="" decoding="async" ></div>
+    <div class="copy" style="z-index:5;opacity:0">
+      <p class="eyebrow">Cream jar</p>
+      <h2>GOLDEN HOUR</h2>
+      <ul class="notes"><li>Rose</li><li>Honey</li><li>Cardamom</li></ul>
+      <p>Assam black tea folded with Kannauj rose buds and crushed green cardamom. Soft and floral, like the last warm light of an October evening.</p>
+      <p class="price">Rs 2,400 · 100 g</p>
+      <a class="btn" href="shopping.html">Shop Golden Hour</a>
+    </div>
+  </div>
+</section>
+<section class="scene" data-scene="blend" style="--len:210vh" data-bg="#F2C7B0" id="hearthfire">
+  <div class="stage">
+    <div class="el jar" style="z-index:2"><img data-src="assets/img/jar-terracotta.svg" alt="Hearthfire jar" class="" decoding="async" ></div>
+    <div class="el lid" style="z-index:3"><img data-src="assets/img/lid-terracotta.svg" alt="" class="" decoding="async" ></div>
+    <div class="el ing"><img data-src="assets/img/cassia.svg" alt="" class="" decoding="async" ></div><div class="el ing"><img data-src="assets/img/orange-peel.svg" alt="" class="" decoding="async" ></div><div class="el ing"><img data-src="assets/img/black-tea.svg" alt="" class="" decoding="async" ></div>
+    <div class="copy" style="z-index:5;opacity:0">
+      <p class="eyebrow">Terracotta jar</p>
+      <h2>HEARTHFIRE</h2>
+      <ul class="notes"><li>Cassia</li><li>Orange</li><li>Malt</li></ul>
+      <p>Bold second-flush tea with cracked cassia bark and sun-dried orange peel. Our fireside cup — strong enough for milk, warm enough for rain.</p>
+      <p class="price">Rs 2,200 · 100 g</p>
+      <a class="btn" href="shopping.html">Shop Hearthfire</a>
+    </div>
+  </div>
+</section>
+<section class="scene" data-scene="blend" style="--len:210vh" data-bg="#F8DCAF" id="amber-dusk">
+  <div class="stage">
+    <div class="el jar" style="z-index:2"><img data-src="assets/img/jar-amber.svg" alt="Amber Dusk jar" class="" decoding="async" ></div>
+    <div class="el lid" style="z-index:3"><img data-src="assets/img/lid-amber.svg" alt="" class="" decoding="async" ></div>
+    <div class="el ing"><img data-src="assets/img/resin.svg" alt="" class="" decoding="async" ></div><div class="el ing"><img data-src="assets/img/orange-peel.svg" alt="" class="" decoding="async" ></div><div class="el ing"><img data-src="assets/img/rose.svg" alt="" class="" decoding="async" ></div>
+    <div class="copy" style="z-index:5;opacity:0">
+      <p class="eyebrow">Amber jar</p>
+      <h2>AMBER DUSK</h2>
+      <ul class="notes"><li>Amber</li><li>Citrus</li><li>Rose</li></ul>
+      <p>A caffeine-light blend of orange peel, rose and a whisper of Dhofari amber resin. Glowing, mellow and made for slow nights.</p>
+      <p class="price">Rs 2,600 · 100 g</p>
+      <a class="btn" href="shopping.html">Shop Amber Dusk</a>
+    </div>
+  </div>
+</section>
+<section class="scene" data-scene="lineup" style="--len:150vh" data-bg="#F3D3BF">
+  <div class="stage">
+    <div class="el lineup-copy center" style="z-index:5;width:min(90vw,700px)"><h2 class="mega" style="font-size:clamp(34px,6vw,80px);white-space:normal">FIND YOUR BLEND</h2></div>
+    <div class="el jar" style="z-index:2"><img data-src="assets/img/jar-cream.svg" alt="" class="" decoding="async" ></div><div class="el lid" style="z-index:3"><img data-src="assets/img/lid-cream.svg" alt="" class="" decoding="async" ></div><div class="el jar" style="z-index:2"><img data-src="assets/img/jar-terracotta.svg" alt="" class="" decoding="async" ></div><div class="el lid" style="z-index:3"><img data-src="assets/img/lid-terracotta.svg" alt="" class="" decoding="async" ></div><div class="el jar" style="z-index:2"><img data-src="assets/img/jar-amber.svg" alt="" class="" decoding="async" ></div><div class="el lid" style="z-index:3"><img data-src="assets/img/lid-amber.svg" alt="" class="" decoding="async" ></div>
+  </div>
+</section>
+<section class="band" data-bg="#F3D3BF">
+  <div class="wrap center">
+    <h2>COMPARE BLENDS</h2>
+    <div class="compare">
+      <div class="cmp rise" data-col="0"><img data-src="assets/img/jar-cream.svg" alt="" class="" decoding="async" ><h3>GOLDEN HOUR</h3><dl><dt>Base</dt><dd>Assam black tea</dd><dt>Notes</dt><dd>Rose, honey, cardamom</dd><dt>Caffeine</dt><dd>Medium</dd><dt>Best</dt><dd>Afternoons, with a little milk</dd></dl></div><div class="cmp rise" data-col="1"><img data-src="assets/img/jar-terracotta.svg" alt="" class="" decoding="async" ><h3>HEARTHFIRE</h3><dl><dt>Base</dt><dd>Second-flush black tea</dd><dt>Notes</dt><dd>Cassia, orange, malt</dd><dt>Caffeine</dt><dd>High</dd><dt>Best</dt><dd>Mornings and doodh patti</dd></dl></div><div class="cmp rise" data-col="2"><img data-src="assets/img/jar-amber.svg" alt="" class="" decoding="async" ><h3>AMBER DUSK</h3><dl><dt>Base</dt><dd>Rooibos & a little green</dd><dt>Notes</dt><dd>Amber, citrus, rose</dd><dt>Caffeine</dt><dd>Low</dd><dt>Best</dt><dd>Evenings, no milk</dd></dl></div>
+    </div>
+    <p style="margin-top:36px"><a class="btn" href="shopping.html">Shop the blends</a></p>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#C8643F"/><path d="M16 6c-7 5-8 12-4 17 2 2.6 6 2.6 8 0 4-5 3-12-4-17z" fill="#F6C66A"/><path d="M16 10v14M16 16l-3-2.5M16 20l3-2.5" stroke="#9e4526" stroke-width="1.4" stroke-linecap="round"/></svg>Emberleaf</a>
+    <div><a href="index.html">Home</a><a href="blends.html">Blends</a><a href="harvests.html">Harvests</a><a href="shopping.html">Shopping</a><a href="stores.html">Stores</a></div>
+    <small>© <span class="year">2026</span> Emberleaf Tea &amp; Spice. Sample products, prices and stores — replace with your own.</small>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

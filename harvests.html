@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harvests — Emberleaf</title>
+<meta name="description" content="Follow a year of harvests: when and where each Emberleaf ingredient is picked.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/img/hill-mid.svg">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#C8643F"/><path d="M16 6c-7 5-8 12-4 17 2 2.6 6 2.6 8 0 4-5 3-12-4-17z" fill="#F6C66A"/><path d="M16 10v14M16 16l-3-2.5M16 20l3-2.5" stroke="#9e4526" stroke-width="1.4" stroke-linecap="round"/></svg>Emberleaf</a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="blends.html">Blends</a></li><li><a href="harvests.html" aria-current=page>Harvests</a></li><li><a href="shopping.html">Shopping</a></li><li><a href="stores.html">Stores</a></li></ul>
+  <button class="cart-btn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" hidden>0</span></button>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+<nav class="mobile-menu" aria-label="Mobile"><a href="index.html">Home</a><a href="blends.html">Blends</a><a href="harvests.html">Harvests</a><a href="shopping.html">Shopping</a><a href="stores.html">Stores</a></nav>
+<div class="drawer-scrim" data-close-cart></div>
+<aside class="drawer" aria-label="Cart">
+  <header><h2>Your cart</h2><button class="x" data-close-cart aria-label="Close cart">✕</button></header>
+  <ul class="cart-items"></ul>
+  <footer><div class="row"><span>Subtotal</span><b id="cart-total">Rs 0</b></div>
+    <form id="checkout-form" class="co" hidden>
+      <label>Name<input id="co-name" required autocomplete="name"></label>
+      <label>Phone<input id="co-phone" required type="tel" autocomplete="tel"></label>
+      <label>City<input id="co-city" required autocomplete="address-level2"></label>
+      <label>Address<input id="co-address" required autocomplete="street-address"></label>
+      <button class="btn" type="submit">Place order</button>
+    </form>
+    <button class="btn" id="checkout">Checkout</button><p class="demo-note" id="demo-note" role="status">Free delivery on orders over Rs 5,000.</p></footer>
+</aside>
+<main>
+
+<section class="scene" data-scene="floatIntro" style="--len:130vh" data-bg="#FBEDE3">
+  <div class="stage">
+    <div class="hill back" style="z-index:1"><img src="assets/img/hill-back.svg" alt="" class="" decoding="async" ></div><div class="hill mid" style="z-index:2"><img src="assets/img/hill-mid.svg" alt="" class="" decoding="async" ></div><div class="hill front" style="z-index:20"><img src="assets/img/hill-front.svg" alt="" class="" decoding="async" ></div>
+    <div class="el intro-copy center" style="z-index:22;width:min(92vw,800px)">
+      <p class="eyebrow">A year in six harvests</p>
+      <h1 class="mega" style="font-size:clamp(44px,10vw,150px);white-space:normal">HARVESTS</h1>
+      <p class="lede" style="margin:18px auto 0">Every ingredient has its season. Scroll through the year and watch each one come up from the hills.</p>
+    </div>
+  </div>
+</section>
+<section class="scene" data-scene="timeline" style="--len:460vh" data-bg="#F8E2D2" data-bg2="#F3CBA8" data-bg-at="0">
+  <div class="stage">
+    <div class="far"></div>
+    <div class="track" style="z-index:3">
+      <div class="strip"></div>
+      <svg class="route" aria-hidden="true"><defs><mask id="route-m" maskUnits="userSpaceOnUse" x="0" y="0" width="100000" height="6000"><path id="route-mask" fill="none" stroke="#fff" stroke-width="16"/></mask></defs><path id="route" mask="url(#route-m)" fill="none" stroke="#C8643F" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 16"/></svg>
+      <div class="station" data-month="2"><div class="stem"></div><img data-src="assets/img/orange-peel.svg" alt="Orange peel" class="sprout" decoding="async" ><div class="st-label"><b>ORANGE PEEL</b><span>Sargodha, Pakistan · February</span></div></div><div class="station" data-month="4"><div class="stem"></div><img data-src="assets/img/resin.svg" alt="Amber resin" class="sprout" decoding="async" ><div class="st-label"><b>AMBER RESIN</b><span>Dhofar, Oman · April</span></div></div><div class="station" data-month="5"><div class="stem"></div><img data-src="assets/img/rose.svg" alt="Rose" class="sprout" decoding="async" ><div class="st-label"><b>ROSE</b><span>Kannauj, India · May</span></div></div><div class="station" data-month="6"><div class="stem"></div><img data-src="assets/img/black-tea.svg" alt="Black tea" class="sprout" decoding="async" ><div class="st-label"><b>BLACK TEA</b><span>Assam, India · June</span></div></div><div class="station" data-month="9"><div class="stem"></div><img data-src="assets/img/cardamom.svg" alt="Cardamom" class="sprout" decoding="async" ><div class="st-label"><b>CARDAMOM</b><span>Idukki, Kerala · September</span></div></div><div class="station" data-month="10"><div class="stem"></div><img data-src="assets/img/cassia.svg" alt="Cassia" class="sprout" decoding="async" ><div class="st-label"><b>CASSIA</b><span>Guangxi, China · October</span></div></div>
+    </div>
+    <div class="hud"><p class="eyebrow">Harvest calendar</p><span id="month">January</span><div class="mbar"><div id="month-bar"></div></div></div>
+    <div class="el fall-leaf"><img data-src="assets/img/leaf-1.svg" alt="" class="" decoding="async" ></div><div class="el fall-leaf"><img data-src="assets/img/leaf-2.svg" alt="" class="" decoding="async" ></div><div class="el fall-leaf"><img data-src="assets/img/leaf-3.svg" alt="" class="" decoding="async" ></div><div class="el fall-leaf"><img data-src="assets/img/leaf-1.svg" alt="" class="" decoding="async" ></div><div class="el fall-leaf"><img data-src="assets/img/leaf-2.svg" alt="" class="" decoding="async" ></div><div class="el fall-leaf"><img data-src="assets/img/leaf-3.svg" alt="" class="" decoding="async" ></div><div class="el fall-leaf"><img data-src="assets/img/leaf-1.svg" alt="" class="" decoding="async" ></div><div class="el fall-leaf"><img data-src="assets/img/leaf-2.svg" alt="" class="" decoding="async" ></div><div class="el fall-leaf"><img data-src="assets/img/leaf-3.svg" alt="" class="" decoding="async" ></div><div class="el fall-leaf"><img data-src="assets/img/leaf-1.svg" alt="" class="" decoding="async" ></div><div class="el fall-leaf"><img data-src="assets/img/leaf-2.svg" alt="" class="" decoding="async" ></div><div class="el fall-leaf"><img data-src="assets/img/leaf-3.svg" alt="" class="" decoding="async" ></div><div class="el fall-leaf"><img data-src="assets/img/leaf-1.svg" alt="" class="" decoding="async" ></div><div class="el fall-leaf"><img data-src="assets/img/leaf-2.svg" alt="" class="" decoding="async" ></div><div class="el fall-leaf"><img data-src="assets/img/leaf-3.svg" alt="" class="" decoding="async" ></div><div class="el fall-leaf"><img data-src="assets/img/leaf-1.svg" alt="" class="" decoding="async" ></div>
+  </div>
+</section>
+<section class="scene" data-scene="basket" style="--len:160vh" data-bg="#F3CBA8">
+  <div class="stage">
+    <div class="el ing" style="z-index:2"><img data-src="assets/img/rose.svg" alt="" class="" decoding="async" ></div><div class="el ing" style="z-index:2"><img data-src="assets/img/black-tea.svg" alt="" class="" decoding="async" ></div><div class="el ing" style="z-index:2"><img data-src="assets/img/orange-peel.svg" alt="" class="" decoding="async" ></div><div class="el ing" style="z-index:2"><img data-src="assets/img/cassia.svg" alt="" class="" decoding="async" ></div><div class="el ing" style="z-index:2"><img data-src="assets/img/resin.svg" alt="" class="" decoding="async" ></div><div class="el ing" style="z-index:2"><img data-src="assets/img/cardamom.svg" alt="" class="" decoding="async" ></div>
+    <div class="el basket" style="z-index:3"><img data-src="assets/img/basket.svg" alt="Basket" class="" decoding="async" ></div>
+    <div class="el basket-copy center" style="z-index:5;width:min(90vw,700px)"><h2 class="mega" style="font-size:clamp(32px,6vw,78px);white-space:normal">THE HARVEST IS IN</h2><p class="lede" style="margin:14px auto 22px">Six seasons, one pantry. Now they become blends.</p><a class="btn" href="blends.html">Explore the blends</a></div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#C8643F"/><path d="M16 6c-7 5-8 12-4 17 2 2.6 6 2.6 8 0 4-5 3-12-4-17z" fill="#F6C66A"/><path d="M16 10v14M16 16l-3-2.5M16 20l3-2.5" stroke="#9e4526" stroke-width="1.4" stroke-linecap="round"/></svg>Emberleaf</a>
+    <div><a href="index.html">Home</a><a href="blends.html">Blends</a><a href="harvests.html">Harvests</a><a href="shopping.html">Shopping</a><a href="stores.html">Stores</a></div>
+    <small>© <span class="year">2026</span> Emberleaf Tea &amp; Spice. Sample products, prices and stores — replace with your own.</small>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
